@@ -1,5 +1,4 @@
 
-
 package com.dayfit.entity;
 
 import jakarta.persistence.*;
@@ -19,11 +18,18 @@ public class ClothingItem {
     @Column(nullable = false, length = 50)
     private String category;
 
+    @Column(length = 50)
     private String color;
 
+    @Column(length = 50)
     private String material;
 
+    @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
     public ClothingItem() {
     }
@@ -35,6 +41,10 @@ public class ClothingItem {
 
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getName() {
@@ -71,5 +81,13 @@ public class ClothingItem {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }
