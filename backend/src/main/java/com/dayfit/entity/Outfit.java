@@ -15,7 +15,12 @@ public class Outfit {
     @Column(nullable = false, length = 100)
     private String name;
 
+    @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
     public Outfit() {
     }
@@ -29,6 +34,10 @@ public class Outfit {
         return id;
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public String getName() {
         return name;
     }
@@ -40,5 +49,12 @@ public class Outfit {
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
-}
 
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+}
