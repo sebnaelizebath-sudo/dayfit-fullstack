@@ -1,4 +1,3 @@
-
 package com.dayfit.repository;
 
 import com.dayfit.entity.OutfitUsage;
@@ -11,7 +10,14 @@ import java.util.List;
 public interface OutfitUsageRepository
         extends JpaRepository<OutfitUsage, Long> {
 
-    List<OutfitUsage> findByOutfitId(Long outfitId);
+    // Get the usage history of a particular outfit
+    List<OutfitUsage> findByOutfit_Id(Long outfitId);
 
-    long countByOutfitId(Long outfitId);
+    // Count how many times an outfit has been worn
+    long countByOutfit_Id(Long outfitId);
+
+    // Get the latest usage records first
+    List<OutfitUsage> findByOutfit_IdOrderByWornAtDesc(
+            Long outfitId
+    );
         }
