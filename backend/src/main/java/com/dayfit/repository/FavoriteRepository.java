@@ -12,15 +12,24 @@ import java.util.Optional;
 public interface FavoriteRepository
         extends JpaRepository<Favorite, Long> {
 
-    List<Favorite> findByUserId(Long userId);
+    // Get all favorites belonging to a user
+    List<Favorite> findByUser_Id(Long userId);
 
-    Optional<Favorite> findByUserIdAndOutfitId(
+    // Find a specific favorite using user ID and outfit ID
+    Optional<Favorite> findByUser_IdAndOutfit_Id(
             Long userId,
             Long outfitId
     );
 
-    boolean existsByUserIdAndOutfitId(
+    // Check whether a user has already favorited an outfit
+    boolean existsByUser_IdAndOutfit_Id(
             Long userId,
             Long outfitId
     );
-        }
+
+    // Delete a favorite belonging to a specific user
+    void deleteByUser_IdAndOutfit_Id(
+            Long userId,
+            Long outfitId
+    );
+}
