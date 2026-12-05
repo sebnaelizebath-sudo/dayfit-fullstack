@@ -19,13 +19,15 @@ public class Favorite {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "outfit_id", nullable = false)
     private Outfit outfit;
 
-    @Column(nullable = false)
-    private Long userId;
-
+    @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
     public Favorite() {
@@ -40,6 +42,18 @@ public class Favorite {
         return id;
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
     public Outfit getOutfit() {
         return outfit;
     }
@@ -48,16 +62,7 @@ public class Favorite {
         this.outfit = outfit;
     }
 
-    public Long getUserId() {
-        return userId;
-    }
-
-    public void setUserId(Long userId) {
-        this.userId = userId;
-    }
-
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 }
-
