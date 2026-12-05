@@ -12,11 +12,11 @@ public class OutfitUsage {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "outfit_id", nullable = false)
     private Outfit outfit;
 
-    @Column(nullable = false)
+    @Column(name = "worn_at", updatable = false)
     private LocalDateTime wornAt;
 
     public OutfitUsage() {
@@ -31,6 +31,10 @@ public class OutfitUsage {
         return id;
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public Outfit getOutfit() {
         return outfit;
     }
@@ -43,4 +47,3 @@ public class OutfitUsage {
         return wornAt;
     }
 }
-
