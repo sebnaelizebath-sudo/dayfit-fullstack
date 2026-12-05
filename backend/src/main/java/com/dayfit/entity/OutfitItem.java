@@ -4,18 +4,25 @@ package com.dayfit.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "outfit_items")
+@Table(
+    name = "outfit_items",
+    uniqueConstraints = {
+        @UniqueConstraint(
+            columnNames = {"outfit_id", "clothing_item_id"}
+        )
+    }
+)
 public class OutfitItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "outfit_id", nullable = false)
     private Outfit outfit;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "clothing_item_id", nullable = false)
     private ClothingItem clothingItem;
 
@@ -24,6 +31,10 @@ public class OutfitItem {
 
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public Outfit getOutfit() {
@@ -42,4 +53,3 @@ public class OutfitItem {
         this.clothingItem = clothingItem;
     }
 }
-
