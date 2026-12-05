@@ -6,14 +6,39 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface ClothingItemRepository
         extends JpaRepository<ClothingItem, Long> {
 
-    List<ClothingItem> findByCategory(String category);
+    // Get all clothing items belonging to a user
+    List<ClothingItem> findByUser_Id(Long userId);
 
-    List<ClothingItem> findByColor(String color);
+    // Search clothing by category for a specific user
+    List<ClothingItem> findByUser_IdAndCategory(
+            Long userId,
+            String category
+    );
 
-    List<ClothingItem> findByMaterial(String material);
-        }
+    // Search clothing by color for a specific user
+    List<ClothingItem> findByUser_IdAndColor(
+            Long userId,
+            String color
+    );
+
+    // Search clothing by material for a specific user
+    List<ClothingItem> findByUser_IdAndMaterial(
+            Long userId,
+            String material
+    );
+
+    // Find one clothing item owned by a specific user
+    Optional<ClothingItem> findByIdAndUser_Id(
+            Long id,
+            Long userId
+    );
+
+    // Count clothing items belonging to a user
+    long countByUser_Id(Long userId);
+}
